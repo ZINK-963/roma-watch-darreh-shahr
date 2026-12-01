@@ -4,3 +4,9 @@
 !.env.example
 backend/.env*
 !backend/.env.example
+
+.env
+.env.*
+!.env.example
+backend/.env*
+!backend/.env.example
