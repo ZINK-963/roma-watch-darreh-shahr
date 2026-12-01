@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+    <script>
+      (function(){
+        try{
+          var t = localStorage.getItem('roma-theme');
+          document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        }catch(e){
+          document.documentElement.setAttribute('data-theme','light');
+        }
+      })();
+    </script>
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>گالری ساعت و اکسسوری روما | Roma Watch</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="./style.css" rel="stylesheet"/>
+<link href="./cart.css" rel="stylesheet"/><link href="./cart-theme.css" rel="stylesheet"/>
+<link href="./account-checkout.css" rel="stylesheet"/>
+<link href="./theme.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="header">
+<div class="top-bar tob-bar-products-page">
+<button class="nav-toggle" id="navToggle" aria-label="باز کردن منو" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="logo" href="./index.html" aria-label="صفحه اصلی ROMA WATCH"><h1>ROMA WATCH</h1></a>
+<div class="actions">
+<button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تغییر تم روشن و تاریک"><i class="bi bi-moon-stars theme-icon-dark"></i><i class="bi bi-sun theme-icon-light"></i></button>
+<a href="./cart.html"><div class="cart-wrapper"><i class="bi bi-cart2"></i><span class="badge">0</span></div></a>
+<div class="login-wrapper"><a class="login-link" href="./login.html"><i class="bi bi-person-fill"></i><span class="login-label">ورود / عضویت</span></a></div>
+</div>
+</div>
+<div class="nav-scrim" id="navScrim"></div>
+<nav class="nav" id="siteNav">
+<div class="nav-account-panel" id="navAccountPanel">
+<div class="nav-clock" id="navClock">--:--:--</div>
+<a class="nav-login-link" id="navLoginLink" href="./login.html"><i class="bi bi-person-fill"></i><span>ورود / عضویت</span></a>
+</div>
+<ul class="nav-list">
+<li><a class="nav-item" href="./index.html"><i class="bi bi-house"></i> ساعت روما</a></li>
+<li><a class="nav-item" href="./products.htm"><i class="bi bi-stars"></i>محصولات</a></li>
+</ul>
+</nav>
+</header>
+
+<div class="payment-result-container">
+  <div class="payment-result-card" id="resultCard">
+    <p class="muted">در حال بررسی وضعیت سفارش...</p>
+  </div>
+</div>
+
+<footer>
+<div class="shop-address"></div>
+<div class="developer-address">
+<div class="developer-credits">
+<p class="developer-credit">طراحی و کد نویسی : طاها دبیری</p>
+<a class="developer-instagram" href="https://www.instagram.com/taha_dabiri21/" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام طاها دبیری"><i class="bi bi-instagram" aria-hidden="true"></i><span>اینستاگرام</span></a>
+</div>
+</div>
+</footer>
+<script src="./api.js"></script>
+<script src="./payment-result.js"></script>
+<script src="./ui.js"></script><script src="./theme.js"></script></body>
+</html>

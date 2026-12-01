@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+    <script>
+      (function(){
+        try{
+          var t = localStorage.getItem('roma-theme');
+          document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        }catch(e){
+          document.documentElement.setAttribute('data-theme','light');
+        }
+      })();
+    </script>
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>گالری ساعت و اکسسوری روما | Roma Watch</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="./style.css" rel="stylesheet"/>
+<link href="./cart.css" rel="stylesheet"/><link href="./cart-theme.css" rel="stylesheet"/>
+<link href="./account-checkout.css" rel="stylesheet"/>
+<link href="./admin.css" rel="stylesheet"/>
+<link href="./theme.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="header">
+<div class="top-bar tob-bar-products-page">
+<button class="nav-toggle" id="navToggle" aria-label="باز کردن منو" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="logo" href="./index.html" aria-label="صفحه اصلی ROMA WATCH"><h1>ROMA WATCH</h1></a>
+<div class="actions">
+<button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تغییر تم روشن و تاریک"><i class="bi bi-moon-stars theme-icon-dark"></i><i class="bi bi-sun theme-icon-light"></i></button>
+<a href="./cart.html"><div class="cart-wrapper"><i class="bi bi-cart2"></i><span class="badge">0</span></div></a>
+<div class="login-wrapper"><a class="login-link" href="./login.html"><i class="bi bi-person-fill"></i><span class="login-label">ورود / عضویت</span></a></div>
+</div>
+</div>
+<div class="nav-scrim" id="navScrim"></div>
+<nav class="nav" id="siteNav">
+<div class="nav-account-panel" id="navAccountPanel">
+<div class="nav-clock" id="navClock">--:--:--</div>
+<a class="nav-login-link" id="navLoginLink" href="./login.html"><i class="bi bi-person-fill"></i><span>ورود / عضویت</span></a>
+</div>
+<ul class="nav-list">
+<li><a class="nav-item" href="./index.html"><i class="bi bi-house"></i> ساعت روما</a></li>
+<li><a class="nav-item" href="./products.htm"><i class="bi bi-stars"></i>محصولات</a></li>
+<li><a class="nav-item" href="./account.html"><i class="bi bi-person"></i> حساب کاربری</a></li>
+</ul>
+</nav>
+</header>
+
+<div class="account-page-container">
+  <div class="breadcrumb"><a href="./index.html">صفحه اصلی</a><i class="bi bi-chevron-left"></i><span>پنل مدیریت</span></div>
+  <h1><i class="bi bi-speedometer2"></i> پنل مدیریت سفارش‌ها</h1>
+
+  <div id="adminGuard" class="checkout-guard" hidden>
+    <i class="bi bi-lock"></i>
+    <p id="adminGuardText">برای دیدن پنل مدیریت ابتدا وارد بشید.</p>
+    <a class="btn-brass" id="adminGuardBtn" href="./login.html?returnTo=./admin.html">ورود / عضویت</a>
+  </div>
+
+  <div id="adminContent" hidden>
+    <div class="admin-stats" id="adminStats"></div>
+
+    <div class="account-tabs" id="sectionTabs">
+      <button class="account-tab active" data-section="orders"><i class="bi bi-receipt"></i> سفارش‌ها</button>
+      <button class="account-tab" data-section="products"><i class="bi bi-box-seam"></i> محصولات</button>
+      <button class="account-tab" data-section="coupons"><i class="bi bi-ticket-perforated"></i> کدهای تخفیف</button>
+      <button class="account-tab" data-section="storefront"><i class="bi bi-grid"></i> ویترین فروشگاه</button>
+    </div>
+
+    <div class="admin-section active" id="section-orders">
+      <div class="account-tabs" id="statusTabs">
+        <button class="account-tab active" data-status="">همه</button>
+        <button class="account-tab" data-status="pending_payment">در انتظار پرداخت</button>
+        <button class="account-tab" data-status="paid">پرداخت‌شده</button>
+        <button class="account-tab" data-status="processing">در حال پردازش</button>
+        <button class="account-tab" data-status="shipped">ارسال شده</button>
+        <button class="account-tab" data-status="delivered">تحویل داده شده</button>
+        <button class="account-tab" data-status="cancelled">لغو شده</button>
+        <button class="account-tab" data-status="payment_failed">پرداخت ناموفق</button>
+      </div>
+
+      <div class="account-card">
+        <div id="adminOrdersList"><p class="muted">در حال بارگذاری...</p></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="section-products">
+      <div class="products-toolbar-admin">
+        <input type="text" id="productSearchInput" placeholder="جستجو بر اساس برند یا نام...">
+        <button class="btn-brass" id="addProductBtn"><i class="bi bi-plus-lg"></i> افزودن محصول جدید</button>
+      </div>
+      <div class="account-card">
+        <div id="adminProductsList"><p class="muted">در حال بارگذاری...</p></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="section-coupons">
+      <div class="products-toolbar-admin">
+        <button class="btn-brass" id="addCouponBtn"><i class="bi bi-plus-lg"></i> افزودن کد تخفیف جدید</button>
+      </div>
+      <div class="account-card">
+        <div id="adminCouponsList"><p class="muted">در حال بارگذاری...</p></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="section-storefront">
+      <div class="products-toolbar-admin storefront-toolbar">
+        <input type="search" id="storefrontProductSearch" placeholder="جستجوی محصول بر اساس برند یا نام...">
+        <button class="btn-brass" id="saveStorefrontBtn" type="button"><i class="bi bi-check2"></i> ذخیره ویترین</button>
+      </div>
+      <p class="form-msg" id="storefrontMessage" role="status" hidden></p>
+      <div class="storefront-pickers">
+        <section class="account-card">
+          <div class="storefront-picker-heading">
+            <h3>محصولات برتر هفته</h3>
+            <span id="weeklyTopCount">۰ از ۶</span>
+          </div>
+          <p class="muted">این محصولات به‌صورت دستی در بخش برترین‌های هفته نمایش داده می‌شوند.</p>
+          <div class="storefront-product-picker" id="weeklyTopPicker"></div>
+        </section>
+        <section class="account-card">
+          <div class="storefront-picker-heading">
+            <h3>محصولات پیشنهادی</h3>
+            <span id="recommendedCount">۰ از ۶</span>
+          </div>
+          <p class="muted">محصولات انتخاب‌شده در بخش پیشنهادهای صفحهٔ اصلی نمایش داده می‌شوند.</p>
+          <div class="storefront-product-picker" id="recommendedPicker"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="order-detail-overlay" id="couponFormOverlay" hidden>
+  <div class="order-detail-box">
+    <h3><span id="couponFormTitle">افزودن کد تخفیف جدید</span><i class="bi bi-x-lg close-btn" id="closeCouponForm"></i></h3>
+    <div id="couponFormBody"></div>
+  </div>
+</div>
+
+<div class="order-detail-overlay" id="productFormOverlay" hidden>
+  <div class="order-detail-box">
+    <h3><span id="productFormTitle">افزودن محصول جدید</span><i class="bi bi-x-lg close-btn" id="closeProductForm"></i></h3>
+    <div id="productFormBody"></div>
+  </div>
+</div>
+
+
+<div class="order-detail-overlay" id="orderDetailOverlay" hidden>
+  <div class="order-detail-box">
+    <h3><span>جزئیات سفارش</span><i class="bi bi-x-lg close-btn" id="closeOrderDetail"></i></h3>
+    <div id="orderDetailBody"></div>
+  </div>
+</div>
+
+<footer>
+<div class="shop-address"></div>
+<div class="developer-address">
+<div class="developer-credits">
+<p class="developer-credit">طراحی و کد نویسی : طاها دبیری</p>
+<a class="developer-instagram" href="https://www.instagram.com/taha_dabiri21/" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام طاها دبیری"><i class="bi bi-instagram" aria-hidden="true"></i><span>اینستاگرام</span></a>
+</div>
+</div>
+</footer>
+<script src="./api.js"></script>
+<script src="./admin.js"></script>
+<script src="./ui.js"></script><script src="./theme.js"></script></body>
+</html>

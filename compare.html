@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("roma-theme");
+          document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مقایسه محصولات | Roma Watch</title>
+    <meta name="description" content="مشخصات دو محصول روما واچ را کنار هم مقایسه کنید." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./theme.css" />
+    <link rel="stylesheet" href="./compare.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="top-bar">
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="باز کردن منو" aria-expanded="false"><span></span><span></span><span></span></button>
+        <a class="logo" href="./index.html" aria-label="صفحه اصلی ROMA WATCH"><h1>ROMA WATCH</h1></a>
+        <div class="actions">
+          <button class="icon-btn search-toggle" id="searchToggle" type="button" aria-label="جستجو" aria-expanded="false"><i class="bi bi-search"></i></button>
+          <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تغییر تم روشن و تاریک"><i class="bi bi-moon-stars theme-icon-dark"></i><i class="bi bi-sun theme-icon-light"></i></button>
+          <a class="track-btn" href="./tracking.html">رهگیری محصولات</a>
+          <a href="./cart.html"><div class="cart-wrapper"><i class="bi bi-cart2"></i><span class="badge">0</span></div></a>
+          <div class="login-wrapper"><a class="login-link" href="./login.html"><i class="bi bi-person-fill"></i><span class="login-label">ورود / عضویت</span></a></div>
+        </div>
+      </div>
+      <div class="nav-scrim" id="navScrim"></div>
+      <nav class="nav" id="siteNav">
+        <div class="nav-account-panel" id="navAccountPanel">
+          <div class="nav-clock" id="navClock">--:--:--</div>
+          <a class="nav-login-link" id="navLoginLink" href="./login.html"><i class="bi bi-person-fill"></i><span>ورود / عضویت</span></a>
+        </div>
+        <ul class="nav-list">
+          <li><a class="nav-item" href="./index.html"><i class="bi bi-house"></i> ساعت روما</a></li>
+          <li><a class="nav-item" href="./products.htm"><i class="bi bi-gem"></i> فروشگاه</a></li>
+          <li><a class="nav-item" href="./about.html"><i class="bi bi-info-circle"></i> درباره ما</a></li>
+        </ul>
+      </nav>
+      <div class="search-panel" id="searchPanel" role="search">
+        <div class="search-panel-inner"><i class="bi bi-search"></i><input id="searchInput" type="text" placeholder="جستجوی ساعت..." /><button class="search-close" id="searchClose" type="button" aria-label="بستن جستجو"><i class="bi bi-x-lg"></i></button></div>
+        <div class="search-results-list" id="searchResultsList"></div>
+      </div>
+    </header>
+
+    <main class="compare-page">
+      <div class="breadcrumb"><a href="./index.html">صفحه اصلی</a><i class="bi bi-chevron-left"></i><span>مقایسه محصولات</span></div>
+      <h1 class="page-title"><i class="bi bi-columns-gap"></i> مقایسه محصولات</h1>
+      <p class="compare-intro">دو محصول را انتخاب کنید تا مشخصاتشان را کنار هم ببینید.</p>
+      <div id="compareContent"></div>
+    </main>
+
+    <footer class="compare-footer">
+      <a href="./index.html" class="compare-footer-brand">ROMA WATCH</a>
+      <p>انتخاب آگاهانه، با مقایسهٔ دقیق‌تر.</p>
+      <div class="developer-address">
+        <p>© تمامی حقوق برای ROMA WATCH محفوظ است.</p>
+        <div class="developer-credits">
+          <p class="developer-credit">طراحی و کد نویسی : طاها دبیری</p>
+          <a class="developer-instagram" href="https://www.instagram.com/taha_dabiri21/" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام طاها دبیری"><i class="bi bi-instagram" aria-hidden="true"></i><span>اینستاگرام</span></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./api.js"></script>
+    <script src="./products-data.js"></script>
+    <script src="./script.js"></script>
+    <script src="./compare.js"></script>
+    <script src="./ui.js"></script>
+    <script src="./search.js"></script>
+    <script src="./theme.js"></script>
+  </body>
+</html>

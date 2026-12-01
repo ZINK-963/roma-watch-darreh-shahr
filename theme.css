@@ -1,0 +1,571 @@
+/* ============================================================
+   ROMA WATCH — Theme Engine & Navigation Feedback
+   Loaded LAST on every page. Adds:
+     1) Icon-only search + a dark/light theme toggle in the header
+     2) A full light-mode palette (derived from the dark tokens),
+     switched on <html data-theme="light">, with a circular
+        "wipe" reveal animation on toggle
+     3) A logo page-transition overlay shown during internal navigation
+   ============================================================ */
+
+/* ---------------------------------------------------------
+   1. HEADER CONTROLS — shared glass treatment for search,
+      theme, account, cart and mobile navigation actions.
+   --------------------------------------------------------- */
+.icon-btn,.nav-toggle,.login-wrapper .login-link,.cart-wrapper{
+  position:relative;
+  width:42px;height:42px;aspect-ratio:1/1;flex-shrink:0;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  border:1px solid var(--glass-brd);
+  background:linear-gradient(145deg,var(--glass-2),var(--glass));
+  box-shadow:var(--shadow-glass);
+  backdrop-filter:blur(16px) saturate(145%);
+  -webkit-backdrop-filter:blur(16px) saturate(145%);
+  transition:.3s var(--ease);
+  font-size:1.05rem;
+  overflow:hidden;
+}
+.icon-btn{font-size:1.05rem;}
+.cart-wrapper{overflow:visible;}
+.icon-btn:hover,.nav-toggle:hover,.login-wrapper .login-link:hover,.cart-wrapper:hover{
+  border-color:var(--steel);color:var(--text);transform:translateY(-2px);box-shadow:var(--shadow-lift);
+}
+.icon-btn:active,.nav-toggle:active,.login-wrapper .login-link:active,.cart-wrapper:active{transform:translateY(0) scale(.94);}
+.cart-wrapper,.cart-wrapper i{color:var(--steel);}
+.cart-wrapper:hover i{color:var(--steel);}
+.cart-wrapper .badge{background:var(--steel-dk);color:#fff;z-index:2;}
+.nav-toggle{display:none;padding:0;flex-direction:column;gap:4px;}
+.login-wrapper .login-link{
+  width:auto;min-width:42px;aspect-ratio:auto;padding:0 13px;gap:8px;border-radius:var(--r-full);
+  color:var(--text-dim);font-size:.8rem;font-weight:600;white-space:nowrap;
+}
+.top-bar .header-account-actions{
+  position:absolute;left:40px;top:50%;transform:translateY(-50%);
+  display:flex;align-items:center;gap:8px;
+}
+.top-bar .header-account-actions .login-wrapper{position:static;transform:none;}
+.header-favorites-link,.header-compare-link{overflow:visible;}
+.header-favorites-link .favorites-badge{z-index:3;}
+.header-compare-link .compare-scale-icon{width:20px;height:20px;}
+.header-compare-link .compare-badge{z-index:3;}
+.login-wrapper .login-link .login-label{
+  display:inline-block;max-width:min(180px,16vw);overflow:hidden;text-overflow:ellipsis;
+}
+.login-wrapper .login-link i{flex:0 0 auto;}
+.top-bar .actions{align-items:center;}
+.icon-btn::before,.track-btn::before,
+.login-wrapper .login-link::before,.cart-wrapper::before,.nav-toggle::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 48%,rgba(255,255,255,.025));
+  opacity:.75;transition:opacity .3s var(--ease);
+}
+.icon-btn:hover::before,.track-btn:hover::before,
+.login-wrapper .login-link:hover::before,.cart-wrapper:hover::before,.nav-toggle:hover::before{opacity:1;}
+
+/* ---------------------------------------------------------
+   2. SEARCH — icon in the header, expands into a full-width
+      panel that drops down from beneath the whole header.
+   --------------------------------------------------------- */
+.search-toggle.active{border-color:var(--steel);color:var(--steel);}
+
+.search-panel{
+  position:absolute;top:100%;left:0;right:0;
+  overflow:hidden;
+  max-height:0;
+  opacity:0;
+  background:rgba(6,7,11,.78);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid var(--glass-brd);
+  transition:max-height .5s var(--ease), opacity .35s var(--ease);
+  z-index:900;
+}
+.search-panel.open{max-height:520px;opacity:1;}
+.search-panel-inner{
+  display:flex;align-items:center;gap:10px;
+  max-width:640px;margin:0 auto;padding:16px 6vw;
+}
+.search-panel-inner i.bi-search{color:var(--text-faint);font-size:.95rem;flex-shrink:0;}
+.search-panel-inner input{
+  flex:1;min-width:0;background:var(--glass);border:1px solid var(--glass-brd);
+  border-radius:var(--r-full);padding:11px 18px;color:var(--text);
+  font-size:.9rem;outline:none;font-family:inherit;transition:.3s var(--ease);
+}
+.search-panel-inner input::placeholder{color:var(--text-faint);}
+.search-panel-inner input:focus{border-color:var(--brass);background:var(--glass-2);}
+.search-close{
+  width:38px;height:38px;flex-shrink:0;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--glass-brd);background:var(--glass);
+  transition:.3s var(--ease);font-size:.85rem;
+}
+.search-close:hover{border-color:var(--brass);color:var(--brass-lt);}
+
+/* ---------- Live search results ---------- */
+.search-results-list{
+  max-width:640px;margin:0 auto;padding:0 6vw 14px;
+  max-height:380px;overflow-y:auto;
+}
+.search-result-item{
+  display:flex;align-items:center;gap:12px;padding:9px 10px;
+  border-radius:var(--r-sm);text-decoration:none;color:inherit;
+  transition:.2s var(--ease);cursor:pointer;
+}
+.search-result-item:hover,.search-result-item.active{background:var(--glass);}
+.search-result-item img{
+  width:38px;height:38px;object-fit:contain;background:var(--glass-2);
+  border-radius:var(--r-sm);flex-shrink:0;
+}
+.search-result-item .sr-name{flex:1;min-width:0;}
+.search-result-item .sr-brand{font-size:.68rem;color:var(--text-faint);}
+.search-result-item .sr-title{font-size:.85rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.search-result-item .sr-price{font-size:.78rem;color:var(--brass-lt);white-space:nowrap;flex-shrink:0;}
+.search-results-empty,.search-results-hint{
+  padding:14px 10px;font-size:.8rem;color:var(--text-faint);text-align:center;
+}
+
+@media (max-width:960px){
+  .search-panel-inner{padding:14px 5vw;}
+}
+
+/* ---------------------------------------------------------
+   3. THEME TOGGLE — sun/moon crossfade driven purely by the
+      data-theme attribute (no JS class juggling needed).
+   --------------------------------------------------------- */
+.theme-toggle i{
+  position:absolute;
+  transition:opacity .45s var(--ease), transform .5s var(--ease), color .3s var(--ease);
+}
+.theme-toggle .theme-icon-dark{opacity:1;transform:rotate(0deg) scale(1);}
+.theme-toggle .theme-icon-light{opacity:0;transform:rotate(-90deg) scale(.4);}
+html[data-theme="light"] .theme-toggle .theme-icon-dark{opacity:0;transform:rotate(90deg) scale(.4);}
+html[data-theme="light"] .theme-toggle .theme-icon-light{opacity:1;transform:rotate(0deg) scale(1);color:var(--brass);}
+
+/* the full-screen "wipe" ripple that plays over a theme switch */
+.theme-ripple{
+  position:fixed;inset:0;z-index:100000;pointer-events:none;
+  clip-path:circle(var(--r,150%) at var(--x,50%) var(--y,50%));
+  transition:clip-path .75s cubic-bezier(.22,.9,.3,1);
+}
+.theme-ripple.run{clip-path:circle(0px at var(--x,50%) var(--y,50%));}
+
+/* ---------------------------------------------------------
+   4. PAGE TRANSITION — restrained blur and a centered wordmark.
+   --------------------------------------------------------- */
+.page-loader{
+  position:fixed;inset:0;z-index:99999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(6,7,11,.48);
+  -webkit-backdrop-filter:blur(0);
+  backdrop-filter:blur(0);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .3s ease, visibility 0s linear .3s, backdrop-filter .3s ease;
+}
+.page-loader.active{
+  opacity:1;visibility:visible;pointer-events:all;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  transition:opacity .3s ease, visibility 0s linear 0s, backdrop-filter .3s ease;
+}
+.page-loader.is-leaving{
+  transition:opacity .4s ease, visibility 0s linear .4s, backdrop-filter .4s ease;
+}
+.page-loader .transition-logo{
+  position:relative;inset:auto;left:auto;top:auto;transform:none;
+  display:flex;align-items:center;justify-content:center;
+  width:170px;max-width:calc(100vw - 48px);
+  padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+}
+.page-loader .transition-logo h1{
+  width:auto;font-size:1.4rem;line-height:1.2;text-align:center;
+  letter-spacing:.12em;white-space:nowrap;overflow:visible;
+  background:none;background-clip:border-box;-webkit-background-clip:border-box;
+  color:var(--brass-lt);-webkit-text-fill-color:var(--brass-lt);
+}
+.page-loader .loader-message{
+  margin:20px 0 0;color:#f4f1e8;font-size:1rem;font-weight:500;
+  letter-spacing:.04em;opacity:0;transform:translateY(8px);
+  animation:loader-message-in .45s .12s cubic-bezier(.22,.9,.3,1) forwards;
+}
+@keyframes loader-message-in{
+  to{opacity:1;transform:translateY(0);}
+}
+@media (max-width:600px){
+  .page-loader .transition-logo{width:125px;}
+  .page-loader .transition-logo h1{font-size:1rem;letter-spacing:.1em;}
+  .page-loader .loader-message{font-size:.92rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  .page-loader,.page-loader.is-leaving{transition:none;-webkit-backdrop-filter:none;backdrop-filter:none;}
+  .page-loader .loader-message{animation:none;opacity:1;transform:none;}
+}
+
+/* ---------------------------------------------------------
+   5. LIGHT THEME — palette derived from the dark tokens,
+      using the existing steel-blue accent on a cool neutral base
+      (kept deliberately a shade deeper than plain white so glass
+      panels, borders and depth still read clearly).
+   --------------------------------------------------------- */
+html[data-theme="light"]{
+  --ink:        #f4f6fa;
+  --ink-2:      #e9eef5;
+  --ink-3:      #dce5ef;
+
+  --glass:      rgba(25,42,66,.055);
+  --glass-2:    rgba(25,42,66,.09);
+  --glass-brd:  rgba(25,42,66,.15);
+  --glass-brd-2:rgba(25,42,66,.24);
+
+  --brass:      #46617e;
+  --brass-lt:   #355b85;
+  --brass-dk:   #2c3f52;
+  --brass-rgb:  70,97,126;
+  --hero-brass: #c6d5e5;
+  --hero-brass-rgb: 70,97,126;
+  --steel:      #46617e;
+  --steel-dk:   #2c3f52;
+  --steel-rgb:  70,97,126;
+
+  --text:       #182536;
+  --text-dim:   #536276;
+  --text-faint: #7d8999;
+
+  --danger:     #b83f2e;
+  --ok:         #3f7d4d;
+
+  --shadow-glass: 0 8px 32px rgba(25,42,66,.12), inset 0 1px 0 rgba(255,255,255,.7);
+  --shadow-lift:  0 20px 60px rgba(25,42,66,.2);
+}
+
+/* hardcoded (non-token) dark surfaces that need explicit light variants */
+html[data-theme="light"] .top-bar,
+html[data-theme="light"] .top-bar.scrolled-top-header{
+  background:rgba(244,246,250,.84);
+}
+html[data-theme="light"] .nav{
+  border-top-color:rgba(25,42,66,.1);
+  background:rgba(244,246,250,.68);
+}
+html[data-theme="light"] .nav-scrim{background:rgba(20,15,6,.45);}
+html[data-theme="light"] .search-panel{background:rgba(244,246,250,.96);}
+html[data-theme="light"] .product-card .like{background:rgba(244,246,250,.82);}
+@media (max-width:960px){
+  html[data-theme="light"] .top-bar,
+  html[data-theme="light"] .top-bar.scrolled-top-header{background:rgba(244,246,250,.97);}
+  html[data-theme="light"] .nav{
+    background:rgba(244,246,250,.6);
+    border-color:rgba(25,42,66,.12);box-shadow:14px 0 40px rgba(25,42,66,.12);
+  }
+  html[data-theme="light"] .nav-item,
+  html[data-theme="light"] .nav-item:focus-visible,
+  html[data-theme="light"] .nav-item:active{
+    background:transparent;border-color:transparent;box-shadow:none;
+  }
+  html[data-theme="light"] .nav-item:hover,
+  html[data-theme="light"] .nav-item.active{
+    background:rgba(var(--steel-rgb),.09);border-color:transparent;box-shadow:none;
+  }
+  html[data-theme="light"] .nav-item > i:first-child{
+    background:rgba(var(--steel-rgb),.08);border-color:rgba(var(--steel-rgb),.2);
+  }
+  html[data-theme="light"] .nav-account-panel{
+    background:transparent;border-color:transparent;box-shadow:none;
+  }
+  html[data-theme="light"] .dropdown-parent.mobile-open > .dropdown,
+  html[data-theme="light"] .dropdown-parent.mobile-open > .mega-dropdown{background:rgba(25,42,66,.05);}
+}
+html[data-theme="light"] .page-loader{
+  background:rgba(6,7,11,.48);
+}
+html[data-theme="light"] .page-loader .transition-logo h1{
+  color:#fff;
+  -webkit-text-fill-color:#fff;
+}
+html[data-theme="light"] .product-card .offer{
+  background:linear-gradient(120deg,#ef4444,#b91c1c);
+  color:#fff;
+}
+html[data-theme="light"] ::-webkit-scrollbar-track{background:var(--ink);}
+html[data-theme="light"] ::selection{background:var(--brass);color:#fff;}
+
+/* ---------------------------------------------------------
+   Small-screen breathing room for the extra header icons.
+   --------------------------------------------------------- */
+@media (max-width:420px){
+  .icon-btn,.login-wrapper .login-link,.cart-wrapper{width:38px;height:38px;font-size:.95rem;}
+  .actions{gap:6px;}
+}
+
+/* ---------------------------------------------------------
+   7b. LOGIN CONTROL — keep the header compact on mobile;
+       the matching account action lives in the off-canvas menu.
+   --------------------------------------------------------- */
+@media (max-width:960px){
+  .top-bar .header-account-actions,.top-bar .header-favorites-link{display:none;}
+}
+
+/* ---------------------------------------------------------
+   7. LOGO — centered in the header regardless of how many
+      icons sit on either side.
+   --------------------------------------------------------- */
+.top-bar{position:relative;}
+.logo{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  z-index:1;
+  text-decoration:none;
+}
+.logo:focus-visible{
+  outline:2px solid var(--brass);
+  outline-offset:4px;
+  border-radius:4px;
+}
+.logo h1{font-size:1.5rem;line-height:1.15;}
+@keyframes roma-logo-drop-in{
+  from{top:-52px;opacity:0;}
+  to{top:0;opacity:1;}
+}
+.top-bar .logo h1{
+  position:relative;
+}
+.top-bar .logo.logo-arrive h1{
+  animation:roma-logo-drop-in 1.05s cubic-bezier(.16,1,.3,1) both;
+}
+@media (max-width:420px){
+  .logo h1{font-size:.92rem;}
+}
+@media (max-width:375px){
+  .logo h1{font-size:.8rem;letter-spacing:.07em;}
+}
+@media (max-width:640px){
+  .top-bar .logo h1{width:auto;}
+}
+@media (prefers-reduced-motion:reduce){
+  .top-bar .logo h1{top:0;opacity:1;}
+  .top-bar .logo.logo-arrive h1{animation:none;}
+}
+/* Below 960px the header also carries the hamburger + icon cluster, and a
+   viewport-centered logo has no idea how wide either side actually is —
+   once their combined width grows, the centered text runs straight into
+   them. Switch the logo back to a normal (shrinkable, non-overlapping)
+   flex item at these sizes instead of freely centering it. */
+@media (max-width:960px){
+  .top-bar{display:flex;gap:6px;}
+  .top-bar .actions{display:contents;}
+  .logo{
+    position:static;left:auto;top:auto;transform:none;
+    order:3;flex:1;min-width:0;
+    display:flex;justify-content:center;
+  }
+  .logo h1{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .nav-toggle{order:1;display:flex;}
+  .theme-toggle{order:2;}
+  .search-toggle{order:4;}
+  .top-bar .actions > a[href="./cart.html"]{order:5;}
+}
+
+@media (min-width:961px){
+  .nav-clock,.hero-clock-face time{
+    direction:ltr;unicode-bidi:isolate;
+    font-family:"Cinzel","Times New Roman",serif;
+    font-variant-numeric:lining-nums tabular-nums;
+    letter-spacing:.12em;
+  }
+}
+
+/* ---------------------------------------------------------
+   8. HERO + BRAND AD BANNERS — keep photo-overlay text legible
+      in both themes and tint each slide with its own image color.
+   --------------------------------------------------------- */
+.hero-content h1,
+.hero-arrow,
+.omega-ad h1,.rolex-ad h1,
+.glasses-banner h1{color:#f4f1e8;}
+
+.hero-content h1 em,
+.hero-brand-mark span,
+.omega-ad h4,.rolex-ad h4,
+.glasses-banner h3{color:var(--hero-brass);}
+
+.hero-content h1{
+  color:color-mix(in srgb,rgb(var(--hero-accent-rgb,255,255,255)) 34%,#fff);
+  -webkit-text-stroke:.55px rgba(255,255,255,.88);
+  text-shadow:
+    0 0 5px rgba(255,255,255,.42),
+    0 0 16px rgba(var(--hero-accent-rgb,255,255,255),.56),
+    0 0 30px rgba(var(--hero-accent-rgb,255,255,255),.3),
+    0 3px 14px rgba(0,0,0,.82),0 1px 2px rgba(0,0,0,.9);
+}
+.hero-content h1 em{
+  color:color-mix(in srgb,rgb(var(--hero-accent-rgb,255,255,255)) 48%,#fff);
+  -webkit-text-stroke:.55px rgba(255,255,255,.92);
+  text-shadow:0 0 7px rgba(255,255,255,.5),0 0 20px rgba(var(--hero-accent-rgb,255,255,255),.72);
+}
+.hero-content p,
+.scroll-cue,
+.omega-ad p,.rolex-ad p,
+.glasses-banner p{color:#a6a9b8;}
+
+.hero-content p{
+  color:color-mix(in srgb,rgb(var(--hero-accent-rgb,255,255,255)) 24%,#fff);
+  padding:8px 12px;
+  border:0 !important;border-width:0 !important;border-style:none !important;outline:0 !important;
+  border-radius:10px;
+  background:rgba(6,12,10,.1);
+  box-shadow:none !important;
+  text-shadow:0 0 6px rgba(255,255,255,.55),0 0 16px rgba(var(--hero-accent-rgb,255,255,255),.58),0 1px 5px rgba(0,0,0,.82);
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
+.hero-arrow{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.14);}
+.hero-arrow:hover{border-color:var(--hero-brass);color:var(--hero-brass);}
+
+html[data-theme="light"] .hero-controls{
+  background:rgba(244,246,250,.24);
+  border-color:rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.14);
+}
+
+.hero-btns .btn-glass:not(.solid),
+.hero-btns .btn-glass.solid{
+  background:linear-gradient(125deg,var(--hero-button-start,#e7f6bf),var(--hero-button-end,#acd86c));
+  border:2px solid #d6bd7f;
+  color:#20251a;
+  font-weight:700;
+  box-shadow:0 6px 18px rgba(var(--hero-button-glow-rgb,161,204,104),.3);
+  text-shadow:none;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  transition:box-shadow .25s var(--ease);
+}
+.hero-btns .btn-glass:not(.solid):hover,
+.hero-btns .btn-glass.solid:hover{
+  border-color:#d6bd7f;
+  background:linear-gradient(125deg,var(--hero-button-start,#e7f6bf),var(--hero-button-end,#acd86c));
+  color:#20251a;
+  transform:none;
+  box-shadow:0 10px 24px rgba(var(--hero-button-glow-rgb,161,204,104),.42);
+}
+.hero-btns .btn-glass::before{display:none;}
+.scroll-cue i{color:var(--hero-brass);}
+
+/* ---------------------------------------------------------
+   9. NAV ACCOUNT PANEL (mobile/tablet menu only) — a themed
+       digital clock and account action, shown at the top
+       of the off-canvas menu when it opens. The
+       favorites link also moves into this menu on these sizes.
+   --------------------------------------------------------- */
+.nav-account-panel{display:none;}
+.nav-favorites-item{display:none;}
+.nav-compare-item{display:none;}
+
+@media (max-width:960px){
+  .nav-account-panel{
+    display:block;
+    text-align:center;
+    padding:26px 8px 18px;
+    border-bottom:1px solid var(--glass-brd);
+    margin-bottom:6px;
+  }
+  .nav-clock{
+    position:relative;isolation:isolate;
+    display:inline-flex;align-items:center;justify-content:center;
+    box-sizing:border-box;min-height:48px;padding:5px 14px;
+    font-family:"Cinzel","Times New Roman",serif;
+    font-size:clamp(1.7rem,4.5vw,2.15rem);
+    font-weight:700;
+    letter-spacing:.12em;
+    direction:ltr;unicode-bidi:isolate;
+    font-variant-numeric:lining-nums tabular-nums;
+    background:linear-gradient(120deg,var(--brass-lt),var(--brass) 55%,var(--brass-dk));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 14px rgba(var(--brass-rgb),.35));
+  }
+  .nav-clock::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    border:1px solid rgba(var(--steel-rgb),.22);border-radius:var(--r-full);
+    background:rgba(var(--steel-rgb),.08);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px rgba(0,0,0,.1);
+  }
+  /* The account action remains inside the menu at compact widths. */
+  .nav-login-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:14px;padding:8px 0;
+    border:0;border-radius:0;background:transparent;
+    color:var(--text-dim);font-weight:600;font-size:.85rem;
+    transition:.3s var(--ease);
+  }
+  .nav-login-link:hover{border-color:transparent;background:transparent;color:var(--steel);}
+  .nav-login-link i{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:32px;height:32px;flex:0 0 32px;border:1px solid rgba(var(--steel-rgb),.2);
+    border-radius:50%;background:rgba(var(--steel-rgb),.1);font-size:1rem;color:var(--steel);
+  }
+  .nav-login-link span{max-width:min(58vw,220px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  .nav-favorites-item{display:block;}
+  .nav-compare-item{display:block;}
+  .nav-item .favorites-badge{
+    position:static;
+    display:inline-flex;
+    margin-inline-start:8px;
+    vertical-align:middle;
+  }
+  .nav-item .compare-badge{
+    position:static;display:inline-flex;
+    margin-inline-start:8px;vertical-align:middle;
+    color:var(--text);font-size:.72rem;font-weight:600;
+  }
+  .header-compare-link{display:none;}
+
+}
+
+@media (max-width:960px){
+  html[data-theme="light"] .nav-clock::before{
+    border-color:rgba(var(--steel-rgb),.18);
+    background:rgba(var(--steel-rgb),.06);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 20px rgba(25,42,66,.08);
+  }
+}
+
+html:root .nav-clock{
+  direction:ltr;unicode-bidi:isolate;
+  font-family:"Cinzel","Times New Roman",serif;
+  font-variant-numeric:lining-nums tabular-nums;
+  letter-spacing:.12em;
+}
+
+html:root button{border-radius:var(--r-full);}
+html:root #resetFilters{border-radius:var(--r-full);}
+html:root input[type="button"],
+html:root input[type="submit"],
+html:root input[type="reset"],
+html:root .track-btn,
+html:root .nav-login-link,
+html:root .btn-glass,
+html:root .see-more-btn,
+html:root .empty-state a,
+html:root .cart-empty-state a{border-radius:var(--r-full);}
+
+/* ============== LOADING SKELETONS ============== */
+.skeleton-card{pointer-events:none;}
+.skeleton-block{
+  border-radius:var(--r-sm);
+  background:linear-gradient(90deg,var(--glass-2) 25%,var(--glass) 37%,var(--glass-2) 63%);
+  background-size:400% 100%;
+  animation:skeleton-shimmer 1.6s ease-in-out infinite;
+  margin-bottom:10px;
+}
+.skeleton-image{width:100%;height:150px;}
+.skeleton-line{height:14px;}
+.skeleton-btn{width:100%;height:40px;border-radius:var(--r-full);margin-top:8px;}
+@keyframes skeleton-shimmer{
+  0%{background-position:100% 50%;}
+  100%{background-position:0 50%;}
+}
+@media (prefers-reduced-motion:reduce){
+  .skeleton-block{animation:none;}
+}
+

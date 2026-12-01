@@ -1,0 +1,98 @@
+ROMA WATCH VPS DEPLOYMENT REPORT
+================================
+
+1. Operation time
+   2026-11-30 01:20 (UTC+03:30; start time from the user-provided timestamp)
+
+2. Target server
+   IP: 94.184.32.236
+   SSH user: root
+
+3. SSH connection
+   Public-key-only SSH was attempted with password and keyboard-interactive
+   authentication disabled, strict host-key checking enabled, and batch mode.
+   The host key was already known, but no SSH-agent identity was available.
+   SSH exited with code 255. Authentication failed; no remote command ran.
+   No password was used or written to this report.
+
+4. Project path on VPS
+   Not inspected because SSH authentication failed.
+
+5. Previous production version
+   Exact release/commit could not be determined. The local workspace has no
+   Git repository metadata. Public HTTPS checks before the SSH attempt showed
+   the site and products API responding; the public payment-method API still
+   returned both online payment and cash-on-delivery.
+
+6. New version
+   Not deployed. The public server remains unchanged.
+
+7. Local files containing recent changes
+   - checkout.js
+   - backend/src/controllers/payment.controller.js
+   - backend/src/services/payment.service.js
+   - backend/src/config.js
+   - theme.css
+   - backend/.env.example
+   - DEPLOY.md
+
+8. Backend backup
+   Not created. No server files were accessed.
+
+9. Database/data backup
+   Not created or verified. No server data was accessed or changed.
+
+10. Production configuration
+    Not inspected or changed. Local configuration was not uploaded.
+
+11. Nginx
+    Not inspected, backed up, changed, tested, or reloaded.
+
+12. Backend and process manager
+    VPS Node.js, PM2, systemd, and active processes were not inspected.
+    No process was restarted.
+
+13. API status
+    Before the failed SSH attempt, public HTTPS GET checks returned:
+    - https://romawatches.ir/ : HTTP 200
+    - https://romawatches.ir/api/products : HTTP 200
+    - https://romawatches.ir/api/orders/payment-methods : HTTP 200
+    The last endpoint still included cash-on-delivery. These checks do not
+    establish that the new payment code is running.
+
+14. Payment tests
+    Local mocked tests passed for payment redirect mapping, Toman-to-Rial
+    conversion, allowed frontend return URL, and a provider-start failure
+    response. No real payment request or charge was made. No production
+    payment or callback test was run.
+
+15. Security checks
+    No remote callback, production order, authentication, or data-integrity
+    checks were possible. The local mocked tests did not constitute a full
+    production security test.
+
+16. Errors and warnings
+    - SSH public-key authentication failed (exit code 255).
+    - No Git metadata is available in the local workspace.
+    - Public payment-method configuration still includes cash-on-delivery.
+
+17. Rollback
+    No production changes were made; rollback was not required.
+
+18. Existing data
+    No production user, order, product, inventory, database, or configuration
+    files were accessed, modified, deleted, or replaced.
+
+19. Public site status
+    The existing public site and products API responded over HTTPS during
+    read-only checks. The new version is not live, and deployment success
+    criteria have not been met.
+
+20. Manual follow-up required
+    Configure SSH key-based access for the VPS and retry deployment only after
+    authenticated access is available. Do not send passwords or private keys
+    in chat. Use an official Sandbox or mocks for payment/callback testing.
+    A real payment was not performed.
+
+FINAL STATUS: DEPLOYMENT NOT PERFORMED — stopped after secure SSH
+authentication failed. No remote backup or production modification occurred.
